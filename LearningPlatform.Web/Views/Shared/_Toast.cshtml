@@ -1,0 +1,15 @@
+@{
+	var toastMessage = TempData["ToastMessage"] as string;
+	var toastType = (TempData["ToastType"] as string)?.ToLowerInvariant();
+}
+
+@if (!string.IsNullOrWhiteSpace(toastMessage))
+{
+	<div id="app-toast" class="toast-fixed @(toastType == "error" ? "toast-error" : "toast-success")" role="status" aria-live="polite">
+		<div class="toast-icon">@(toastType == "error" ? "⚠️" : "✅")</div>
+		<div class="toast-text">@toastMessage</div>
+		<button type="button" class="toast-close" aria-label="Close">✕</button>
+	</div>
+}
+
+

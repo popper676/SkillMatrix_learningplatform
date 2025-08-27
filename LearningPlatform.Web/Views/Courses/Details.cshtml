@@ -1,0 +1,211 @@
+@model LearningPlatform.Web.Models.Course
+@{
+	ViewData["Title"] = Model.Title;
+	var isEnrolled = ViewBag.IsEnrolled as bool? ?? false;
+}
+
+<article class="py-4">
+	<div class="row">
+		<div class="col-lg-8">
+			<div class="d-flex align-items-start mb-4">
+				@if (!string.IsNullOrWhiteSpace(Model.ThumbnailUrl))
+				{
+					<img src="@Model.ThumbnailUrl" alt="@Model.Title thumbnail" class="me-4" style="width:120px;height:120px;object-fit:cover;border-radius:12px;" />
+				}
+				<div class="flex-grow-1">
+					<h1 class="mb-2">@Model.Title</h1>
+					<p class="text-muted mb-2">
+						@if (!string.IsNullOrWhiteSpace(Model.InstructorName))
+						{
+							<span>By @Model.InstructorName</span>
+						}
+						@if (!string.IsNullOrWhiteSpace(Model.Category))
+						{
+							<span class="mx-2">•</span>
+							<span class="badge bg-secondary">@Model.Category</span>
+						}
+					</p>
+					@if (Model.EstimatedHours > 0)
+					{
+						<p class="text-muted mb-0">
+							<i class="fas fa-clock me-1"></i> @Model.EstimatedHours hours estimated
+						</p>
+					}
+				</div>
+			</div>
+			
+			<div class="mb-4">
+				<h3>About this course</h3>
+				<p class="lead">@Model.Description</p>
+			</div>
+
+			<div class="d-flex justify-content-between align-items-center mb-3">
+				<h3 class="mb-0">Course Content</h3>
+				@if (User.IsInRole("Admin") || (User.IsInRole("Teacher") && Model.InstructorId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value))
+				{
+					<a class="btn btn-outline-primary btn-sm" asp-controller="Modules" asp-action="Index" asp-route-courseId="@Model.Id">
+						<i class="fas fa-cog me-1"></i>Manage Modules
+					</a>
+				}
+			</div>
+			@if (Model.Modules == null || !Model.Modules.Any())
+			{
+				<div class="alert alert-info">
+					<i class="fas fa-info-circle me-2"></i>
+					Course modules will be added soon by the instructor.
+					@if (User.IsInRole("Admin") || (User.IsInRole("Teacher") && Model.InstructorId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value))
+					{
+						<br />
+						<a class="btn btn-primary btn-sm mt-2" asp-area="Admin" asp-controller="Modules" asp-action="Create" asp-route-courseId="@Model.Id">
+							<i class="fas fa-plus me-1"></i>Add First Module
+						</a>
+					}
+				</div>
+			}
+			else
+			{
+				<div class="list-group">
+					@foreach (var m in Model.Modules.OrderBy(x => x.OrderIndex))
+					{
+						<div class="list-group-item">
+							<div class="d-flex justify-content-between align-items-center">
+								<div class="flex-grow-1">
+									<h6 class="mb-1">
+										<i class="fas fa-play-circle me-2 text-primary"></i>
+										@m.Title
+									</h6>
+									@if (!string.IsNullOrWhiteSpace(m.Description))
+									{
+										<p class="mb-1 text-muted small">@m.Description</p>
+									}
+									@if (m.EstimatedMinutes > 0)
+									{
+										<small class="text-muted">
+											<i class="fas fa-clock me-1"></i> @m.EstimatedMinutes min
+										</small>
+									}
+								</div>
+								<div class="text-end">
+									@if (isEnrolled)
+									{
+										<a class="btn btn-sm btn-outline-primary" asp-controller="Modules" asp-action="Learn" asp-route-id="@m.Id">
+											<i class="fas fa-play me-1"></i> Learn
+										</a>
+									}
+									else
+									{
+										<span class="badge bg-light text-dark">
+											<i class="fas fa-lock me-1"></i> Enroll to access
+										</span>
+									}
+								</div>
+							</div>
+						</div>
+					}
+				</div>
+			}
+		</div>
+
+		<div class="col-lg-4">
+			<div class="card glass p-4 sticky-top" style="top: 2rem;">
+				<div class="text-center mb-3">
+					@if (Model.IsFree)
+					{
+						<h2 class="text-success mb-0">Free</h2>
+					}
+					else if (Model.Price.HasValue)
+					{
+						<h2 class="mb-0">$@Model.Price.Value.ToString("F2")</h2>
+					}
+				</div>
+
+				<!-- Course Management for Teachers/Admins -->
+				@if (User.IsInRole("Admin") || (User.IsInRole("Teacher") && Model.InstructorId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value))
+				{
+					<div class="mb-3">
+						<h6 class="text-muted mb-2">Course Management</h6>
+						<div class="d-grid gap-2">
+							<a class="btn btn-outline-secondary btn-sm" asp-area="Admin" asp-controller="Courses" asp-action="Edit" asp-route-id="@Model.Id">
+								<i class="fas fa-edit me-1"></i>Edit Course
+							</a>
+							<a class="btn btn-outline-primary btn-sm" asp-area="Admin" asp-controller="Modules" asp-action="Index" asp-route-courseId="@Model.Id">
+								<i class="fas fa-cog me-1"></i>Manage Modules
+							</a>
+							<a class="btn btn-outline-danger btn-sm" asp-area="Admin" asp-controller="Courses" asp-action="Delete" asp-route-id="@Model.Id">
+								<i class="fas fa-trash me-1"></i>Delete Course
+							</a>
+						</div>
+					</div>
+					<hr />
+				}
+
+				@if (User.Identity?.IsAuthenticated == true)
+				{
+					@if (isEnrolled)
+					{
+						<div class="alert alert-success text-center">
+							<i class="fas fa-check-circle me-2"></i>
+							You are enrolled in this course!
+						</div>
+						<div class="d-grid gap-2">
+							<a class="btn btn-primary btn-lg" asp-controller="MyLearning" asp-action="Index">
+								<i class="fas fa-book-open me-2"></i> Go to My Learning
+							</a>
+							<form asp-controller="Enrollment" asp-action="Unenroll" method="post">
+								<input type="hidden" name="courseId" value="@Model.Id" />
+								<button type="submit" class="btn btn-outline-secondary btn-sm w-100" onclick="return confirm('Are you sure you want to unenroll?')">
+									<i class="fas fa-times me-1"></i> Unenroll
+								</button>
+								@Html.AntiForgeryToken()
+							</form>
+						</div>
+					}
+					else
+					{
+						<form asp-controller="Enrollment" asp-action="Enroll" method="post">
+							<input type="hidden" name="courseId" value="@Model.Id" />
+							<button type="submit" class="btn btn-primary btn-lg w-100 auth-cta">
+								<i class="fas fa-graduation-cap me-2"></i> Enroll Now
+							</button>
+							@Html.AntiForgeryToken()
+						</form>
+					}
+				}
+				else
+				{
+					<div class="alert alert-info text-center">
+						<i class="fas fa-info-circle me-2"></i>
+						Please login to enroll in this course
+					</div>
+					<div class="d-grid gap-2">
+						<a class="btn btn-primary btn-lg" asp-area="Identity" asp-page="/Account/Login">
+							<i class="fas fa-sign-in-alt me-2"></i> Login to Enroll
+						</a>
+						<a class="btn btn-outline-secondary" asp-area="Identity" asp-page="/Account/Register">
+							Create Account
+						</a>
+					</div>
+				}
+
+				@if (Model.Modules?.Any() == true)
+				{
+					<hr />
+					<div class="course-stats">
+						<h6>This course includes:</h6>
+						<ul class="list-unstyled small">
+							<li><i class="fas fa-video text-primary me-2"></i> @Model.Modules.Count() modules</li>
+							@if (Model.EstimatedHours > 0)
+							{
+								<li><i class="fas fa-clock text-primary me-2"></i> @Model.EstimatedHours hours of content</li>
+							}
+							<li><i class="fas fa-mobile-alt text-primary me-2"></i> Access on mobile and desktop</li>
+							<li><i class="fas fa-certificate text-primary me-2"></i> Certificate of completion</li>
+						</ul>
+					</div>
+				}
+			</div>
+		</div>
+	</div>
+</article>
+
+

@@ -1,0 +1,98 @@
+@model IEnumerable<LearningPlatform.Web.Models.Module>
+@{
+    ViewData["Title"] = "Manage Modules";
+    var course = ViewBag.Course as LearningPlatform.Web.Models.Course;
+}
+
+<section class="py-4">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h1 class="mb-1">Manage Modules</h1>
+            <p class="text-muted mb-0">Course: <strong>@course?.Title</strong></p>
+        </div>
+        <a class="btn btn-primary" asp-area="" asp-action="Create" asp-route-courseId="@course?.Id">
+            <i class="fas fa-plus me-2"></i>Add Module
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <div class="mb-4">
+                <i class="fas fa-puzzle-piece fa-4x text-muted"></i>
+            </div>
+            <h3>No modules yet</h3>
+            <p class="text-muted mb-4">Start building your course by adding modules!</p>
+            <a class="btn btn-primary" asp-area="" asp-action="Create" asp-route-courseId="@course?.Id">
+                <i class="fas fa-plus me-2"></i>Add First Module
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var module in Model)
+            {
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <div class="d-flex align-items-start">
+                                        <div class="badge bg-primary me-3" style="font-size: 0.9rem; padding: 0.5rem;">
+                                            #@module.OrderIndex
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h5 class="card-title mb-1">@module.Title</h5>
+                                            @if (!string.IsNullOrWhiteSpace(module.Description))
+                                            {
+                                                <p class="card-text text-muted mb-2">@module.Description</p>
+                                            }
+                                            <div class="d-flex gap-3 small text-muted">
+                                                @if (module.EstimatedMinutes > 0)
+                                                {
+                                                    <span><i class="fas fa-clock me-1"></i>@module.EstimatedMinutes min</span>
+                                                }
+                                                @if (!string.IsNullOrWhiteSpace(module.VideoUrl))
+                                                {
+                                                    <span><i class="fas fa-video me-1"></i>Video</span>
+                                                }
+                                                @if (!string.IsNullOrWhiteSpace(module.ImageUrl))
+                                                {
+                                                    <span><i class="fas fa-image me-1"></i>Image</span>
+                                                }
+                                                @if (!string.IsNullOrWhiteSpace(module.DocumentUrl))
+                                                {
+                                                    <span><i class="fas fa-file me-1"></i>Document</span>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-md-end">
+                                    <div class="btn-group" role="group">
+                                        <a class="btn btn-outline-primary btn-sm" asp-area="" asp-action="Learn" asp-route-id="@module.Id">
+                                            <i class="fas fa-eye me-1"></i>Preview
+                                        </a>
+                                        <a class="btn btn-outline-secondary btn-sm" asp-area="" asp-action="Edit" asp-route-id="@module.Id">
+                                            <i class="fas fa-edit me-1"></i>Edit
+                                        </a>
+                                        <a class="btn btn-outline-danger btn-sm" asp-area="" asp-action="Delete" asp-route-id="@module.Id">
+                                            <i class="fas fa-trash me-1"></i>Delete
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <div class="mt-4">
+        <a class="btn btn-outline-secondary" asp-area="" asp-controller="Courses" asp-action="Details" asp-route-id="@course?.Id">
+            <i class="fas fa-arrow-left me-2"></i>Back to Course
+        </a>
+    </div>
+</section>

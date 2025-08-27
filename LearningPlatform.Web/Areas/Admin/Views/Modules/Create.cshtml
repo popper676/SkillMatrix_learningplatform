@@ -1,0 +1,233 @@
+@model LearningPlatform.Web.Models.Module
+@{
+    ViewData["Title"] = "Create Module";
+    var course = ViewBag.Course as LearningPlatform.Web.Models.Course;
+}
+
+<section class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="glass p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <h1 class="mb-2">Create New Module</h1>
+                    <p class="text-muted mb-0">for <strong>@course?.Title</strong></p>
+                </div>
+
+                <form asp-action="Create" method="post" class="row g-3">
+                    <input type="hidden" asp-for="CourseId" />
+                    
+                    <div class="col-12">
+                        <label asp-for="Title" class="form-label">Module Title</label>
+                        <input asp-for="Title" class="form-control" required placeholder="e.g., Introduction to HTML" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label">Short Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="2" placeholder="Brief overview of what this module covers..."></textarea>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label asp-for="EstimatedMinutes" class="form-label">Estimated Minutes</label>
+                        <input asp-for="EstimatedMinutes" type="number" class="form-control" min="0" placeholder="e.g., 30" />
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label asp-for="OrderIndex" class="form-label">Order</label>
+                        <input asp-for="OrderIndex" type="number" class="form-control" min="1" placeholder="Module order (auto-set if empty)" />
+                    </div>
+
+                    <!-- Media Section -->
+                    <div class="col-12">
+                        <hr />
+                        <h5 class="mb-3">Media & Resources</h5>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label class="form-label">Module Video</label>
+                        <div class="row g-2">
+                            <div class="col-md-8">
+                                <input asp-for="VideoUrl" class="form-control" placeholder="https://www.youtube.com/embed/VIDEO_ID or upload below" />
+                                <div class="form-text">YouTube, Vimeo, direct links, or upload a video file</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="upload-area border rounded p-3 text-center" style="min-height: 100px; border-style: dashed !important;">
+                                    <input type="file" id="videoUpload" accept="video/*" style="display: none;" />
+                                    <label for="videoUpload" class="btn btn-outline-success btn-sm mb-2" style="cursor: pointer;">
+                                        <i class="fas fa-video me-1"></i>Upload Video
+                                    </label>
+                                    <div class="small text-muted">MP4, WebM, MOV<br />Max 100MB</div>
+                                    <div id="videoPreview" class="mt-2"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label class="form-label">Module Image</label>
+                        <div class="row g-2">
+                            <div class="col-md-8">
+                                <input asp-for="ImageUrl" class="form-control" placeholder="https://example.com/image.jpg or upload below" />
+                                <div class="form-text">Supporting image or diagram for this module</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="upload-area border rounded p-3 text-center" style="min-height: 100px; border-style: dashed !important;">
+                                    <input type="file" id="imageUpload" accept="image/*" style="display: none;" />
+                                    <label for="imageUpload" class="btn btn-outline-primary btn-sm mb-2" style="cursor: pointer;">
+                                        <i class="fas fa-image me-1"></i>Upload Image
+                                    </label>
+                                    <div class="small text-muted">JPG, PNG, GIF<br />Max 5MB</div>
+                                    <div id="imagePreview" class="mt-2"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label class="form-label">Module Document</label>
+                        <div class="row g-2">
+                            <div class="col-md-8">
+                                <input asp-for="DocumentUrl" class="form-control" placeholder="https://example.com/document.pdf or upload below" />
+                                <div class="form-text">PDF, Word doc, or other downloadable resources</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="upload-area border rounded p-3 text-center" style="min-height: 100px; border-style: dashed !important;">
+                                    <input type="file" id="documentUpload" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt" style="display: none;" />
+                                    <label for="documentUpload" class="btn btn-outline-info btn-sm mb-2" style="cursor: pointer;">
+                                        <i class="fas fa-file me-1"></i>Upload Document
+                                    </label>
+                                    <div class="small text-muted">PDF, DOC, PPT, TXT<br />Max 10MB</div>
+                                    <div id="documentPreview" class="mt-2"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Section -->
+                    <div class="col-12">
+                        <hr />
+                        <h5 class="mb-3">Content</h5>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label asp-for="ContentHtml" class="form-label">Module Content (HTML)</label>
+                        <textarea asp-for="ContentHtml" class="form-control" rows="8" placeholder="<h3>Module Overview</h3><p>Write your lesson content here...</p>"></textarea>
+                        <div class="form-text">You can use HTML tags for formatting: &lt;h3&gt;, &lt;p&gt;, &lt;strong&gt;, &lt;em&gt;, &lt;ul&gt;, &lt;ol&gt;, etc.</div>
+                    </div>
+                    
+                    <div class="col-12">
+                        <hr />
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a class="btn btn-secondary" asp-action="Index" asp-route-courseId="@Model.CourseId">Cancel</a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Create Module
+                            </button>
+                        </div>
+                    </div>
+                    @Html.AntiForgeryToken()
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Video upload functionality
+        document.getElementById('videoUpload').addEventListener('change', function() {
+            const file = this.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            const preview = document.getElementById('videoPreview');
+            preview.innerHTML = '<div class="spinner-border spinner-border-sm text-success" role="status"></div> Uploading...';
+
+            fetch('/FileUpload/UploadVideo', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.querySelector('input[name="VideoUrl"]').value = data.url;
+                    preview.innerHTML = `<div class="text-success small"><i class="fas fa-check"></i> Video uploaded</div>`;
+                } else {
+                    preview.innerHTML = `<div class="text-danger small">${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                preview.innerHTML = '<div class="text-danger small">Upload failed</div>';
+            });
+        });
+
+        // Document upload functionality
+        document.getElementById('documentUpload').addEventListener('change', function() {
+            const file = this.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            const preview = document.getElementById('documentPreview');
+            preview.innerHTML = '<div class="spinner-border spinner-border-sm text-info" role="status"></div> Uploading...';
+
+            fetch('/FileUpload/UploadDocument', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.querySelector('input[name="DocumentUrl"]').value = data.url;
+                    preview.innerHTML = `<div class="text-success small"><i class="fas fa-check"></i> Document uploaded</div>`;
+                } else {
+                    preview.innerHTML = `<div class="text-danger small">${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                preview.innerHTML = '<div class="text-danger small">Upload failed</div>';
+            });
+        });
+
+        // Image upload functionality
+        document.getElementById('imageUpload').addEventListener('change', function() {
+            const file = this.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            const preview = document.getElementById('imagePreview');
+            preview.innerHTML = '<div class="spinner-border spinner-border-sm text-primary" role="status"></div> Uploading...';
+
+            fetch('/FileUpload/UploadImage', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.querySelector('input[name="ImageUrl"]').value = data.url;
+                    preview.innerHTML = `<img src="${data.url}" class="img-thumbnail" style="max-width: 80px;" />`;
+                } else {
+                    preview.innerHTML = `<div class="text-danger small">${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                preview.innerHTML = '<div class="text-danger small">Upload failed</div>';
+            });
+        });
+    </script>
+}

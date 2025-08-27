@@ -1,0 +1,119 @@
+@page
+@model LearningPlatform.Web.Areas.Identity.Pages.Account.Manage.IndexModel
+@{
+    ViewData["Title"] = "Profile";
+    ViewData.AddActivePage(ManageNavPages.Index);
+}
+
+<section class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="glass p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <h1 class="mb-2">Profile Settings</h1>
+                    <p class="text-muted mb-0">Manage your account information</p>
+                </div>
+
+                <partial name="_StatusMessage" for="StatusMessage" />
+                
+                <form id="profile-form" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Username" class="form-label">Username</label>
+                        <input asp-for="Username" class="form-control" disabled />
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Input.FullName" class="form-label">Full Name</label>
+                        <input asp-for="Input.FullName" class="form-control" required />
+                        <span asp-validation-for="Input.FullName" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Input.Bio" class="form-label">Bio</label>
+                        <textarea asp-for="Input.Bio" class="form-control" rows="3" placeholder="Tell us about yourself..."></textarea>
+                        <span asp-validation-for="Input.Bio" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Input.PhoneNumber" class="form-label">Phone number</label>
+                        <input asp-for="Input.PhoneNumber" class="form-control" />
+                        <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Profile Picture</label>
+                        <div class="row g-2">
+                            <div class="col-md-8">
+                                <input asp-for="Input.ProfilePictureUrl" class="form-control" placeholder="https://example.com/profile.jpg or upload below" />
+                                <div class="form-text">Enter URL or upload an image below</div>
+                                <span asp-validation-for="Input.ProfilePictureUrl" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="upload-area border rounded p-3 text-center" style="min-height: 120px; border-style: dashed !important;">
+                                    <input type="file" id="profilePictureUpload" accept="image/*" style="display: none;" />
+                                    @if (!string.IsNullOrWhiteSpace(Model.Input.ProfilePictureUrl))
+                                    {
+                                        <img src="@Model.Input.ProfilePictureUrl" class="img-thumbnail mb-2" style="max-width: 60px; max-height: 60px;" />
+                                        <br />
+                                    }
+                                    <label for="profilePictureUpload" class="btn btn-outline-primary btn-sm mb-2" style="cursor: pointer;">
+                                        <i class="fas fa-camera me-1"></i>Upload Photo
+                                    </label>
+                                    <div class="small text-muted">JPG, PNG, GIF<br />Max 5MB</div>
+                                    <div id="profilePreview" class="mt-2"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button id="update-profile-button" type="submit" class="btn btn-primary auth-cta">Save</button>
+                    </div>
+                </form>
+                
+                <div class="mt-4 text-center">
+                    <a class="link-muted" asp-page="./ChangePassword">Change password</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Profile picture upload
+        document.getElementById('profilePictureUpload').addEventListener('change', function() {
+            const file = this.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            const preview = document.getElementById('profilePreview');
+            preview.innerHTML = '<div class="spinner-border spinner-border-sm text-primary" role="status"></div> Uploading...';
+
+            fetch('/FileUpload/UploadImage', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.querySelector('input[name="Input.ProfilePictureUrl"]').value = data.url;
+                    preview.innerHTML = `<img src="${data.url}" class="img-thumbnail" style="max-width: 60px; max-height: 60px;" />`;
+                } else {
+                    preview.innerHTML = `<div class="text-danger small">${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                preview.innerHTML = '<div class="text-danger small">Upload failed</div>';
+            });
+        });
+    </script>
+}

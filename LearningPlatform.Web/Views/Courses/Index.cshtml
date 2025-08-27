@@ -1,0 +1,217 @@
+@model IEnumerable<LearningPlatform.Web.Models.Course>
+@{
+	ViewData["Title"] = "Courses";
+}
+
+<!-- Animated Background Elements -->
+<div class="animated-background">
+	<div class="floating-shapes">
+		<div class="shape shape-1"></div>
+		<div class="shape shape-2"></div>
+		<div class="shape shape-3"></div>
+		<div class="shape shape-4"></div>
+		<div class="shape shape-5"></div>
+		<div class="shape shape-6"></div>
+	</div>
+	<div class="particle-container">
+		<div class="particle"></div>
+		<div class="particle"></div>
+		<div class="particle"></div>
+		<div class="particle"></div>
+		<div class="particle"></div>
+		<div class="particle"></div>
+		<div class="particle"></div>
+		<div class="particle"></div>
+	</div>
+</div>
+
+<!-- Hero Section with Animated Title -->
+<section class="hero-section py-5">
+	<div class="container text-center position-relative">
+		<div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+			<h1 class="hero-title mb-4">
+				<span class="title-word title-word-1">Explore</span>
+				<span class="title-word title-word-2">Amazing</span>
+				<span class="title-word title-word-3">Courses</span>
+			</h1>
+			<p class="hero-subtitle mb-4" data-aos="fade-up" data-aos-delay="200">
+				Discover knowledge that transforms your future with our interactive learning platform
+			</p>
+			<div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
+				<div class="stat-item">
+					<div class="stat-number counter" data-target="@Model.Count()">0</div>
+					<div class="stat-label">Available Courses</div>
+				</div>
+				<div class="stat-item">
+					<div class="stat-number counter" data-target="100">0</div>
+					<div class="stat-label">Happy Learners</div>
+				</div>
+				<div class="stat-item">
+					<div class="stat-number counter" data-target="24">0</div>
+					<div class="stat-label">Hours Support</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Search and Filter Section -->
+<section class="search-section py-4">
+	<div class="container">
+		<div class="search-container glass" data-aos="zoom-in" data-aos-duration="800">
+			<div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+				<div class="search-wrapper position-relative" style="max-width: 400px; width: 100%;">
+					<div class="search-icon-wrapper">
+						<i class="fas fa-search search-icon"></i>
+					</div>
+					<input type="search" class="form-control search-input-enhanced" placeholder="Search for courses, topics, or instructors..." data-courses-filter />
+					<div class="search-ripple"></div>
+				</div>
+				<div class="d-flex align-items-center gap-3">
+					@if (User.IsInRole("Admin"))
+					{
+						<a class="btn btn-primary btn-glow" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+							<i class="fas fa-tachometer-alt me-2"></i>Admin Portal
+						</a>
+					}
+					@if (User.IsInRole("Teacher") || User.IsInRole("Admin"))
+					{
+						<a class="btn btn-success btn-glow" asp-area="Admin" asp-controller="Courses" asp-action="Create">
+							<i class="fas fa-plus me-2"></i>Create Course
+						</a>
+					}
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Courses Grid Section -->
+<section class="courses-section py-5">
+	<div class="container">
+		<div class="row g-4" id="courses-container">
+			@foreach (var c in Model)
+			{
+				<div class="col-12 col-sm-6 col-lg-4" data-course-item data-title="@c.Title" data-desc="@c.Description">
+					<div class="course-card glass" data-aos="fade-up" data-aos-duration="800">
+						<div class="card-image-container">
+							@if (!string.IsNullOrWhiteSpace(c.ThumbnailUrl))
+							{
+								<img class="card-image" src="@c.ThumbnailUrl" alt="@c.Title thumbnail" />
+							}
+							else
+							{
+								<div class="placeholder-image">
+									<i class="fas fa-graduation-cap"></i>
+								</div>
+							}
+							<div class="card-overlay">
+								<div class="overlay-content">
+									<div class="overlay-buttons">
+										<a class="btn btn-light btn-sm" asp-controller="Courses" asp-action="Details" asp-route-id="@c.Id">
+											<i class="fas fa-eye me-1"></i>Preview
+										</a>
+									</div>
+								</div>
+							</div>
+							<div class="card-badge">
+								@if (c.IsFree)
+								{
+									<span class="badge bg-success">Free</span>
+								}
+								else
+								{
+									<span class="badge bg-warning">$@c.Price</span>
+								}
+							</div>
+						</div>
+						
+						<div class="card-content">
+							<div class="card-header">
+								<h5 class="card-title">@c.Title</h5>
+								<p class="card-description">@c.Description</p>
+							</div>
+							
+							<div class="card-meta">
+								@if (!string.IsNullOrWhiteSpace(c.InstructorName))
+								{
+									<div class="instructor-info">
+										<div class="instructor-avatar">
+											<i class="fas fa-user"></i>
+										</div>
+										<span class="instructor-name">@c.InstructorName</span>
+									</div>
+								}
+								
+								@if (!string.IsNullOrWhiteSpace(c.Category))
+								{
+									<div class="category-tag">
+										<i class="fas fa-tag me-1"></i>@c.Category
+									</div>
+								}
+							</div>
+							
+							<div class="card-actions">
+								<a class="btn btn-primary btn-full" asp-controller="Courses" asp-action="Details" asp-route-id="@c.Id">
+									<i class="fas fa-rocket me-2"></i>Start Learning
+								</a>
+								
+								@if (User.IsInRole("Admin") || (User.IsInRole("Teacher") && c.InstructorId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value))
+								{
+									<div class="admin-actions">
+										<a class="btn btn-outline-secondary btn-sm" asp-area="Admin" asp-controller="Courses" asp-action="Edit" asp-route-id="@c.Id">
+											<i class="fas fa-edit me-1"></i>Edit
+										</a>
+										<a class="btn btn-outline-primary btn-sm" asp-area="Admin" asp-controller="Modules" asp-action="Index" asp-route-courseId="@c.Id">
+											<i class="fas fa-cog me-1"></i>Modules
+										</a>
+									</div>
+								}
+							</div>
+						</div>
+						
+						<!-- Animated border effect -->
+						<div class="card-border-animation"></div>
+					</div>
+				</div>
+			}
+		</div>
+		
+		<!-- Empty state with animation -->
+		<div class="empty-state text-center py-5" id="empty-state" style="display: none;">
+			<div class="empty-icon" data-aos="bounce" data-aos-duration="1000">
+				<i class="fas fa-search"></i>
+			</div>
+			<h3 class="empty-title" data-aos="fade-up" data-aos-delay="200">No courses found</h3>
+			<p class="empty-text" data-aos="fade-up" data-aos-delay="400">Try adjusting your search criteria or browse all available courses.</p>
+		</div>
+	</div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="cta-section py-5">
+	<div class="container text-center">
+		<div class="cta-content glass" data-aos="zoom-in" data-aos-duration="800">
+			<h2 class="cta-title mb-3">Ready to Start Your Learning Journey?</h2>
+			<p class="cta-text mb-4">Join thousands of learners who are already transforming their careers with our courses.</p>
+			<div class="cta-buttons">
+				<a class="btn btn-primary btn-lg btn-glow me-3" href="#">
+					<i class="fas fa-rocket me-2"></i>Get Started
+				</a>
+				<a class="btn btn-outline-primary btn-lg" href="#">
+					<i class="fas fa-info-circle me-2"></i>Learn More
+				</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Loading Animation -->
+<div class="loading-overlay" id="loading-overlay">
+	<div class="loading-spinner">
+		<div class="spinner-ring"></div>
+		<div class="spinner-text">Loading amazing courses...</div>
+	</div>
+</div>
+
+

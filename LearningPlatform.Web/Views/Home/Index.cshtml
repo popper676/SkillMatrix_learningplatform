@@ -1,0 +1,375 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Section -->
+<section class="hero mb-5">
+    <div class="shine"></div>
+    <div class="container text-center position-relative">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <h1 class="display-3 fw-bold mb-4">Master Skills with <span class="brand-gradient">SkillMatrix</span></h1>
+            <p class="lead mb-4 mx-auto" style="max-width: 600px;">Transform your career with our cutting-edge learning platform. Build expertise through interactive modules, videos, and hands-on activities.</p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a class="btn btn-primary btn-lg px-4 py-3" asp-controller="Courses" asp-action="Index" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fas fa-rocket me-2"></i>Start Learning
+                </a>
+                <a class="btn btn-outline-light btn-lg px-4 py-3" href="#features" data-aos="zoom-in" data-aos-delay="400">
+                    <i class="fas fa-play me-2"></i>Watch Demo
+                </a>
+            </div>
+        </div>
+        
+        <!-- Floating Stats -->
+        <div class="hero-stats mt-5" data-aos="fade-up" data-aos-delay="600">
+            <div class="row justify-content-center">
+                <div class="col-auto">
+                    <div class="stat-card glass p-3 mx-2">
+                        <div class="h4 mb-0 text-primary">10,000+</div>
+                        <small class="text-muted">Students</small>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <div class="stat-card glass p-3 mx-2">
+                        <div class="h4 mb-0 text-success">500+</div>
+                        <small class="text-muted">Courses</small>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <div class="stat-card glass p-3 mx-2">
+                        <div class="h4 mb-0 text-warning">100+</div>
+                        <small class="text-muted">Instructors</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-5 fw-bold mb-3">Why Choose SkillMatrix?</h2>
+            <p class="lead text-muted">Everything you need to accelerate your learning journey</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card card hoverable h-100 border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-brain fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="card-title">AI-Powered Learning</h5>
+                        <p class="card-text text-muted">Personalized learning paths adapted to your pace and style.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card card hoverable h-100 border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-users fa-3x text-success"></i>
+                        </div>
+                        <h5 class="card-title">Expert Instructors</h5>
+                        <p class="card-text text-muted">Learn from industry professionals with real-world experience.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card card hoverable h-100 border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-certificate fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="card-title">Industry Certificates</h5>
+                        <p class="card-text text-muted">Earn recognized certificates that boost your career prospects.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Subscription Plans -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-5 fw-bold mb-3">Choose Your Learning Plan</h2>
+            <p class="lead text-muted">Flexible options to fit your learning goals and budget</p>
+        </div>
+        
+        <div class="row g-4 justify-content-center">
+            <!-- Free Plan -->
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="pricing-card card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="text-center">
+                            <h5 class="card-title">Free</h5>
+                            <div class="price mb-3">
+                                <span class="h2 fw-bold">$0</span>
+                                <span class="text-muted">/month</span>
+                            </div>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Access to free courses</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Basic progress tracking</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Community forums</li>
+                            <li class="mb-2"><i class="fas fa-times text-muted me-2"></i>Premium courses</li>
+                            <li class="mb-2"><i class="fas fa-times text-muted me-2"></i>Certificates</li>
+                        </ul>
+                        <div class="d-grid mt-4">
+                            <a class="btn btn-outline-primary" asp-area="Identity" asp-page="/Account/Register">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pro Plan -->
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="pricing-card card h-100 border-primary shadow popular-plan">
+                    <div class="card-header bg-primary text-white text-center">
+                        <span class="badge bg-light text-primary">Most Popular</span>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="text-center">
+                            <h5 class="card-title">Pro</h5>
+                            <div class="price mb-3">
+                                <span class="h2 fw-bold text-primary">$29</span>
+                                <span class="text-muted">/month</span>
+                            </div>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>All free features</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Premium courses</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Certificates</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>1-on-1 mentoring</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Priority support</li>
+                        </ul>
+                        <div class="d-grid mt-4">
+                            <a class="btn btn-primary" href="#" onclick="alert('Subscription coming soon!')">Choose Pro</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enterprise Plan -->
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="pricing-card card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="text-center">
+                            <h5 class="card-title">Enterprise</h5>
+                            <div class="price mb-3">
+                                <span class="h2 fw-bold">$99</span>
+                                <span class="text-muted">/month</span>
+                            </div>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>All Pro features</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Team management</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Custom branding</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Analytics dashboard</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>24/7 support</li>
+                        </ul>
+                        <div class="d-grid mt-4">
+                            <a class="btn btn-outline-primary" href="#" onclick="alert('Enterprise plans coming soon!')">Contact Sales</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sponsors Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-6 fw-bold mb-3">Trusted by Industry Leaders</h2>
+            <p class="text-muted">Join thousands of professionals from top companies</p>
+        </div>
+        
+        <div class="sponsors-grid" data-aos="fade-up" data-aos-delay="200">
+            <div class="row g-4 align-items-center justify-content-center">
+                <div class="col-6 col-md-2">
+                    <div class="sponsor-logo text-center p-3">
+                        <i class="fab fa-microsoft fa-3x text-muted sponsor-icon"></i>
+                        <div class="small text-muted mt-2">Microsoft</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="sponsor-logo text-center p-3">
+                        <i class="fab fa-google fa-3x text-muted sponsor-icon"></i>
+                        <div class="small text-muted mt-2">Google</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="sponsor-logo text-center p-3">
+                        <i class="fab fa-amazon fa-3x text-muted sponsor-icon"></i>
+                        <div class="small text-muted mt-2">Amazon</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="sponsor-logo text-center p-3">
+                        <i class="fab fa-apple fa-3x text-muted sponsor-icon"></i>
+                        <div class="small text-muted mt-2">Apple</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="sponsor-logo text-center p-3">
+                        <i class="fab fa-meta fa-3x text-muted sponsor-icon"></i>
+                        <div class="small text-muted mt-2">Meta</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="sponsor-logo text-center p-3">
+                        <i class="fab fa-netflix fa-3x text-muted sponsor-icon"></i>
+                        <div class="small text-muted mt-2">Netflix</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-item">
+                    <div class="h1 fw-bold counter" data-count="50000">0</div>
+                    <p class="mb-0">Students Enrolled</p>
+                </div>
+            </div>
+            <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-item">
+                    <div class="h1 fw-bold counter" data-count="1200">0</div>
+                    <p class="mb-0">Courses Available</p>
+                </div>
+            </div>
+            <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-item">
+                    <div class="h1 fw-bold counter" data-count="98">0</div>
+                    <p class="mb-0">% Success Rate</p>
+                </div>
+            </div>
+            <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+                <div class="stat-item">
+                    <div class="h1 fw-bold counter" data-count="24">0</div>
+                    <p class="mb-0">7 Support</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-6 fw-bold mb-3">What Our Students Say</h2>
+            <p class="text-muted">Real stories from real learners</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="testimonial-card card glass h-100 border-0">
+                    <div class="card-body p-4">
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="card-text">"SkillMatrix transformed my career. The interactive modules and expert instructors made complex topics easy to understand."</p>
+                        <div class="d-flex align-items-center">
+                            <div class="avatar me-3">
+                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <span class="fw-bold">JS</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="fw-semibold">John Smith</div>
+                                <small class="text-muted">Software Engineer, Google</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="testimonial-card card glass h-100 border-0">
+                    <div class="card-body p-4">
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="card-text">"The certification program helped me land my dream job. The hands-on projects were incredibly valuable."</p>
+                        <div class="d-flex align-items-center">
+                            <div class="avatar me-3">
+                                <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <span class="fw-bold">MJ</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="fw-semibold">Maria Johnson</div>
+                                <small class="text-muted">Data Scientist, Microsoft</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="testimonial-card card glass h-100 border-0">
+                    <div class="card-body p-4">
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="card-text">"Amazing platform! The progress tracking and personalized learning paths kept me motivated throughout."</p>
+                        <div class="d-flex align-items-center">
+                            <div class="avatar me-3">
+                                <div class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <span class="fw-bold">AL</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="fw-semibold">Alex Lee</div>
+                                <small class="text-muted">UX Designer, Apple</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-dark text-white">
+    <div class="container text-center">
+        <div class="row justify-content-center">
+            <div class="col-lg-8" data-aos="fade-up">
+                <h2 class="display-5 fw-bold mb-3">Ready to Transform Your Career?</h2>
+                <p class="lead mb-4">Join millions of learners who are already advancing their skills with SkillMatrix</p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a class="btn btn-light btn-lg px-4 py-3" asp-area="Identity" asp-page="/Account/Register">
+                        <i class="fas fa-user-plus me-2"></i>Start Free Trial
+                    </a>
+                    <a class="btn btn-outline-light btn-lg px-4 py-3" asp-controller="Courses" asp-action="Index">
+                        <i class="fas fa-search me-2"></i>Explore Courses
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

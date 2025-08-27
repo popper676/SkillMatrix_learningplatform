@@ -1,0 +1,179 @@
+@model IEnumerable<LearningPlatform.Web.Areas.Admin.Controllers.UserViewModel>
+@{
+    ViewData["Title"] = "User Management";
+}
+
+<section class="py-4">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h1 class="mb-1">User Management</h1>
+            <p class="text-muted mb-0">Manage all SkillMatrix users and their roles</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-secondary" asp-controller="Dashboard" asp-action="Index">
+                <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+            </a>
+            <div class="dropdown">
+                <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                    <i class="fas fa-filter me-1"></i>Filter by Role
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="?role=all">All Users</a></li>
+                    <li><a class="dropdown-item" href="?role=Admin">Admins</a></li>
+                    <li><a class="dropdown-item" href="?role=Teacher">Teachers</a></li>
+                    <li><a class="dropdown-item" href="?role=Member">Members</a></li>
+                    <li><a class="dropdown-item" href="?role=none">No Role</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Summary -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card glass text-center p-3">
+                <div class="card-body">
+                    <i class="fas fa-users fa-2x text-primary mb-2"></i>
+                    <h4 class="mb-1">@Model.Count()</h4>
+                    <p class="text-muted mb-0 small">Total Users</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card glass text-center p-3">
+                <div class="card-body">
+                    <i class="fas fa-user-shield fa-2x text-danger mb-2"></i>
+                    <h4 class="mb-1">@Model.Count(u => u.Roles.Contains("Admin"))</h4>
+                    <p class="text-muted mb-0 small">Admins</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card glass text-center p-3">
+                <div class="card-body">
+                    <i class="fas fa-chalkboard-teacher fa-2x text-warning mb-2"></i>
+                    <h4 class="mb-1">@Model.Count(u => u.Roles.Contains("Teacher"))</h4>
+                    <p class="text-muted mb-0 small">Teachers</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card glass text-center p-3">
+                <div class="card-body">
+                    <i class="fas fa-graduation-cap fa-2x text-success mb-2"></i>
+                    <h4 class="mb-1">@Model.Count(u => u.Roles.Contains("Member") || !u.Roles.Any())</h4>
+                    <p class="text-muted mb-0 small">Students</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="card glass">
+        <div class="card-header">
+            <h5 class="mb-0">All Users</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>User</th>
+                            <th>Email</th>
+                            <th>Roles</th>
+                            <th>Activity</th>
+                            <th>Joined</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var userModel in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        @if (!string.IsNullOrWhiteSpace(userModel.Profile?.ProfilePictureUrl))
+                                        {
+                                            <img src="@userModel.Profile.ProfilePictureUrl" alt="Profile" class="rounded-circle me-2" style="width: 32px; height: 32px; object-fit: cover;" />
+                                        }
+                                        else
+                                        {
+                                            <div class="rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; background: linear-gradient(135deg, #2563eb, #7c3aed); color: white; font-size: 0.8rem;">
+                                                @(userModel.Profile?.FullName?.Substring(0, 1)?.ToUpper() ?? userModel.User.Email?.Substring(0, 1)?.ToUpper() ?? "U")
+                                            </div>
+                                        }
+                                        <div>
+                                            <div class="fw-semibold">@(userModel.Profile?.FullName ?? "No Name")</div>
+                                            <small class="text-muted">@userModel.User.UserName</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div>
+                                        @userModel.User.Email
+                                        @if (userModel.User.EmailConfirmed)
+                                        {
+                                            <i class="fas fa-check-circle text-success ms-1" title="Email confirmed"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-exclamation-circle text-warning ms-1" title="Email not confirmed"></i>
+                                        }
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (userModel.Roles.Any())
+                                    {
+                                        @foreach (var role in userModel.Roles)
+                                        {
+                                            <span class="badge @(role == "Admin" ? "bg-danger" : role == "Teacher" ? "bg-warning" : "bg-secondary") me-1">@role</span>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-light text-dark">No Role</span>
+                                    }
+                                </td>
+                                <td>
+                                    <small class="text-muted">
+                                        @if (userModel.CourseCount > 0)
+                                        {
+                                            <div><i class="fas fa-book me-1"></i>@userModel.CourseCount course(s)</div>
+                                        }
+                                        @if (userModel.EnrollmentCount > 0)
+                                        {
+                                            <div><i class="fas fa-graduation-cap me-1"></i>@userModel.EnrollmentCount enrollment(s)</div>
+                                        }
+                                        @if (userModel.CourseCount == 0 && userModel.EnrollmentCount == 0)
+                                        {
+                                            <span class="text-muted">No activity</span>
+                                        }
+                                    </small>
+                                </td>
+                                <td>
+                                    <small class="text-muted">@(userModel.Profile?.CreatedAtUtc.ToString("MMM dd, yyyy") ?? "Unknown")</small>
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a class="btn btn-outline-primary btn-sm" asp-action="Details" asp-route-id="@userModel.User.Id">
+                                            <i class="fas fa-eye me-1"></i>View
+                                        </a>
+                                        <a class="btn btn-outline-secondary btn-sm" asp-action="ManageRoles" asp-route-id="@userModel.User.Id">
+                                            <i class="fas fa-user-tag me-1"></i>Roles
+                                        </a>
+                                        @if (userModel.User.Id != UserManager.GetUserId(User))
+                                        {
+                                            <a class="btn btn-outline-danger btn-sm" asp-action="Delete" asp-route-id="@userModel.User.Id">
+                                                <i class="fas fa-trash me-1"></i>Delete
+                                            </a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

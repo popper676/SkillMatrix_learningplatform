@@ -1,0 +1,94 @@
+@model LearningPlatform.Web.Models.Module
+@{
+    ViewData["Title"] = "Create Module";
+    var course = ViewBag.Course as LearningPlatform.Web.Models.Course;
+}
+
+<section class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="glass p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <h1 class="mb-2">Create New Module</h1>
+                    <p class="text-muted mb-0">for <strong>@course?.Title</strong></p>
+                </div>
+
+                <form asp-action="Create" method="post" class="row g-3">
+                    <input type="hidden" asp-for="CourseId" />
+                    
+                    <div class="col-12">
+                        <label asp-for="Title" class="form-label">Module Title</label>
+                        <input asp-for="Title" class="form-control" required placeholder="e.g., Introduction to HTML" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label">Short Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="2" placeholder="Brief overview of what this module covers..."></textarea>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label asp-for="EstimatedMinutes" class="form-label">Estimated Minutes</label>
+                        <input asp-for="EstimatedMinutes" type="number" class="form-control" min="0" placeholder="e.g., 30" />
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label asp-for="OrderIndex" class="form-label">Order</label>
+                        <input asp-for="OrderIndex" type="number" class="form-control" min="1" placeholder="Module order (auto-set if empty)" />
+                    </div>
+
+                    <!-- Media Section -->
+                    <div class="col-12">
+                        <hr />
+                        <h5 class="mb-3">Media & Resources</h5>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label asp-for="VideoUrl" class="form-label">Video URL</label>
+                        <input asp-for="VideoUrl" class="form-control" placeholder="https://www.youtube.com/embed/VIDEO_ID or https://vimeo.com/VIDEO_ID" />
+                        <div class="form-text">YouTube, Vimeo, or direct video links supported</div>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label asp-for="ImageUrl" class="form-label">Image URL</label>
+                        <input asp-for="ImageUrl" class="form-control" placeholder="https://example.com/image.jpg" />
+                        <div class="form-text">Supporting image for this module</div>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label asp-for="DocumentUrl" class="form-label">Document URL</label>
+                        <input asp-for="DocumentUrl" class="form-control" placeholder="https://example.com/document.pdf" />
+                        <div class="form-text">PDF, Word doc, or other downloadable resources</div>
+                    </div>
+
+                    <!-- Content Section -->
+                    <div class="col-12">
+                        <hr />
+                        <h5 class="mb-3">Content</h5>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label asp-for="ContentHtml" class="form-label">Module Content (HTML)</label>
+                        <textarea asp-for="ContentHtml" class="form-control" rows="8" placeholder="<h3>Module Overview</h3><p>Write your lesson content here...</p>"></textarea>
+                        <div class="form-text">You can use HTML tags for formatting: &lt;h3&gt;, &lt;p&gt;, &lt;strong&gt;, &lt;em&gt;, &lt;ul&gt;, &lt;ol&gt;, etc.</div>
+                    </div>
+                    
+                    <div class="col-12">
+                        <hr />
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a class="btn btn-secondary" asp-area="" asp-action="Index" asp-route-courseId="@Model.CourseId">Cancel</a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Create Module
+                            </button>
+                        </div>
+                    </div>
+                    @Html.AntiForgeryToken()
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

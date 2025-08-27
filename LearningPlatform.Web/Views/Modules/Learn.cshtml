@@ -1,0 +1,188 @@
+@model LearningPlatform.Web.Models.Module
+@{
+	ViewData["Title"] = Model.Title;
+	var isEnrolled = ViewBag.IsEnrolled as bool? ?? false;
+}
+
+<article class="py-4">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a asp-controller="Courses" asp-action="Index">Courses</a></li>
+			<li class="breadcrumb-item"><a asp-controller="Courses" asp-action="Details" asp-route-id="@Model.CourseId">@Model.Course?.Title</a></li>
+			<li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+		</ol>
+	</nav>
+
+	@if (!isEnrolled && User.Identity?.IsAuthenticated == true)
+	{
+		<div class="alert alert-warning">
+			<h4><i class="fas fa-lock me-2"></i>Enrollment Required</h4>
+			<p>You need to enroll in this course to access the module content.</p>
+			<a class="btn btn-primary" asp-controller="Courses" asp-action="Details" asp-route-id="@Model.CourseId">
+				<i class="fas fa-graduation-cap me-1"></i> Enroll in Course
+			</a>
+		</div>
+	}
+	else if (!User.Identity?.IsAuthenticated == true)
+	{
+		<div class="alert alert-info">
+			<h4><i class="fas fa-sign-in-alt me-2"></i>Login Required</h4>
+			<p>Please login and enroll in the course to access this module.</p>
+			<div class="d-flex gap-2">
+				<a class="btn btn-primary" asp-area="Identity" asp-page="/Account/Login">Login</a>
+				<a class="btn btn-outline-secondary" asp-area="Identity" asp-page="/Account/Register">Register</a>
+			</div>
+		</div>
+	}
+	else
+	{
+		<!-- Module Content - Only for enrolled users -->
+		<div class="row">
+			<div class="col-lg-8">
+				<h1 class="mb-3">@Model.Title</h1>
+				
+				@if (!string.IsNullOrWhiteSpace(Model.Description))
+				{
+					<p class="lead text-muted mb-4">@Model.Description</p>
+				}
+
+				@if (!string.IsNullOrWhiteSpace(Model.VideoUrl))
+				{
+					<div class="mb-4">
+						@if (Model.VideoUrl.StartsWith("https://www.youtube.com/embed/") || Model.VideoUrl.StartsWith("https://youtu.be/") || Model.VideoUrl.StartsWith("https://www.youtube.com/watch?v="))
+						{
+							<!-- YouTube Video -->
+							<div class="ratio ratio-16x9">
+								@{
+									string embedUrl = Model.VideoUrl;
+									if (Model.VideoUrl.StartsWith("https://www.youtube.com/watch?v="))
+									{
+										string videoId = Model.VideoUrl.Split('=')[1];
+										embedUrl = $"https://www.youtube.com/embed/{videoId}";
+									}
+									else if (Model.VideoUrl.StartsWith("https://youtu.be/"))
+									{
+										string videoId = Model.VideoUrl.Split('/').Last();
+										embedUrl = $"https://www.youtube.com/embed/{videoId}";
+									}
+								}
+								<iframe src="@embedUrl" 
+										title="@Model.Title video" 
+										allowfullscreen 
+										class="rounded shadow"
+										allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+								</iframe>
+							</div>
+						}
+						else if (Model.VideoUrl.StartsWith("/secure-file/videos/"))
+						{
+							<!-- Local Uploaded Video -->
+							<video controls class="w-100 rounded shadow" style="max-height: 500px;">
+								<source src="@Model.VideoUrl" type="video/mp4">
+								<source src="@Model.VideoUrl" type="video/webm">
+								<source src="@Model.VideoUrl" type="video/ogg">
+								Your browser does not support the video tag.
+							</video>
+						}
+						else
+						{
+							<!-- Generic Video (fallback) -->
+							<video controls class="w-100 rounded shadow" style="max-height: 500px;">
+								<source src="@Model.VideoUrl" type="video/mp4">
+								<source src="@Model.VideoUrl" type="video/webm">
+								<source src="@Model.VideoUrl" type="video/ogg">
+								Your browser does not support the video tag.
+							</video>
+						}
+					</div>
+				}
+
+				@if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+				{
+					<div class="mb-4">
+						<img src="@Model.ImageUrl" alt="@Model.Title" class="img-fluid rounded" />
+					</div>
+				}
+
+				@if (!string.IsNullOrWhiteSpace(Model.ContentHtml))
+				{
+					<div class="content mb-4">
+						@Html.Raw(Model.ContentHtml)
+					</div>
+				}
+
+				@if (!string.IsNullOrWhiteSpace(Model.DocumentUrl))
+				{
+					<div class="mb-4">
+						<div class="card">
+							<div class="card-body">
+								<h6 class="card-title">
+									<i class="fas fa-file-alt me-2"></i>Additional Resources
+								</h6>
+								<a href="@Model.DocumentUrl" target="_blank" class="btn btn-outline-primary btn-sm">
+									<i class="fas fa-download me-1"></i>Download Document
+								</a>
+							</div>
+						</div>
+					</div>
+				}
+			</div>
+
+			<div class="col-lg-4">
+				<div class="card glass p-4 sticky-top" style="top: 2rem;">
+					<h6 class="mb-3">Module Progress</h6>
+					
+					@if (Model.EstimatedMinutes > 0)
+					{
+						<p class="small text-muted mb-3">
+							<i class="fas fa-clock me-1"></i> Estimated time: @Model.EstimatedMinutes minutes
+						</p>
+					}
+
+					<form asp-action="ToggleComplete" method="post">
+						<input type="hidden" name="id" value="@Model.Id" />
+						<button type="submit" class="btn btn-success w-100 mb-3">
+							<i class="fas fa-check-circle me-2"></i>Mark as Complete
+						</button>
+						@Html.AntiForgeryToken()
+					</form>
+
+					<div class="d-grid gap-2">
+						<a class="btn btn-outline-secondary" asp-controller="Courses" asp-action="Details" asp-route-id="@Model.CourseId">
+							<i class="fas fa-list me-1"></i> Back to Course
+						</a>
+						<a class="btn btn-outline-primary" asp-controller="MyLearning" asp-action="Index">
+							<i class="fas fa-book-open me-1"></i> My Learning
+						</a>
+					</div>
+
+					@if (!string.IsNullOrWhiteSpace(Model.Course?.InstructorName))
+					{
+						<hr />
+						<div class="text-center">
+							<small class="text-muted">
+								Instructor: <strong>@Model.Course.InstructorName</strong>
+							</small>
+						</div>
+					}
+				</div>
+			</div>
+		</div>
+	}
+</article>
+
+@section Scripts{
+	<script>
+		// Example: simple quiz validation demo
+		document.querySelectorAll('[data-quiz]')?.forEach(function(quiz){
+			quiz.addEventListener('submit', function(e){
+				const required = quiz.querySelectorAll('input[required]');
+				let ok = true;
+				required.forEach(function(r){ if(!r.value) ok = false; });
+				if(!ok){ e.preventDefault(); alert('Please answer all questions.'); }
+			});
+		});
+	</script>
+}
+
+

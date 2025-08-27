@@ -1,0 +1,92 @@
+@model LearningPlatform.Web.Models.Module
+@{
+    ViewData["Title"] = "Edit Module";
+}
+
+<section class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="glass p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <h1 class="mb-2">Edit Module</h1>
+                    <p class="text-muted mb-0">Update module content and settings</p>
+                </div>
+
+                <form asp-action="Edit" method="post" class="row g-3">
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="CourseId" />
+                    
+                    <div class="col-12">
+                        <label asp-for="Title" class="form-label">Module Title</label>
+                        <input asp-for="Title" class="form-control" required />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label">Short Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label asp-for="EstimatedMinutes" class="form-label">Estimated Minutes</label>
+                        <input asp-for="EstimatedMinutes" type="number" class="form-control" min="0" />
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label asp-for="OrderIndex" class="form-label">Order</label>
+                        <input asp-for="OrderIndex" type="number" class="form-control" min="1" />
+                    </div>
+
+                    <!-- Media Section -->
+                    <div class="col-12">
+                        <hr />
+                        <h5 class="mb-3">Media & Resources</h5>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label asp-for="VideoUrl" class="form-label">Video URL</label>
+                        <input asp-for="VideoUrl" class="form-control" />
+                        <div class="form-text">YouTube, Vimeo, or direct video links</div>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label asp-for="ImageUrl" class="form-label">Image URL</label>
+                        <input asp-for="ImageUrl" class="form-control" />
+                    </div>
+                    
+                    <div class="col-12">
+                        <label asp-for="DocumentUrl" class="form-label">Document URL</label>
+                        <input asp-for="DocumentUrl" class="form-control" />
+                    </div>
+
+                    <!-- Content Section -->
+                    <div class="col-12">
+                        <hr />
+                        <h5 class="mb-3">Content</h5>
+                    </div>
+                    
+                    <div class="col-12">
+                        <label asp-for="ContentHtml" class="form-label">Module Content (HTML)</label>
+                        <textarea asp-for="ContentHtml" class="form-control" rows="8"></textarea>
+                        <div class="form-text">Use HTML for formatting</div>
+                    </div>
+                    
+                    <div class="col-12">
+                        <hr />
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a class="btn btn-secondary" asp-area="" asp-action="Index" asp-route-courseId="@Model.CourseId">Cancel</a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Update Module
+                            </button>
+                        </div>
+                    </div>
+                    @Html.AntiForgeryToken()
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

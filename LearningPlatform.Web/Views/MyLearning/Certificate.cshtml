@@ -1,0 +1,129 @@
+@model LearningPlatform.Web.Models.Certificate
+@{
+    ViewData["Title"] = "Certificate";
+}
+
+<section class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10 col-xl-8">
+            <div class="text-center mb-4">
+                <h1>Certificate of Completion</h1>
+                <p class="text-muted">Congratulations on completing your course!</p>
+            </div>
+
+            <!-- Certificate Design -->
+            <div id="certificate" class="certificate-container p-5 mb-4" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); border: 8px solid #2563eb; border-radius: 16px; position: relative;">
+                <!-- Decorative corners -->
+                <div style="position: absolute; top: 20px; left: 20px; width: 40px; height: 40px; border-left: 4px solid #60a5fa; border-top: 4px solid #60a5fa;"></div>
+                <div style="position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; border-right: 4px solid #60a5fa; border-top: 4px solid #60a5fa;"></div>
+                <div style="position: absolute; bottom: 20px; left: 20px; width: 40px; height: 40px; border-left: 4px solid #60a5fa; border-bottom: 4px solid #60a5fa;"></div>
+                <div style="position: absolute; bottom: 20px; right: 20px; width: 40px; height: 40px; border-right: 4px solid #60a5fa; border-bottom: 4px solid #60a5fa;"></div>
+
+                <div class="text-center">
+                    <!-- Header -->
+                    <div class="mb-4">
+                        <h2 style="font-size: 2.5rem; color: #1e40af; font-weight: 800; margin-bottom: 0.5rem;">
+                            🎓 CERTIFICATE OF COMPLETION
+                        </h2>
+                        <div style="width: 100px; height: 3px; background: linear-gradient(90deg, #2563eb, #60a5fa); margin: 0 auto;"></div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="mb-4">
+                        <p style="font-size: 1.2rem; color: #374151; margin-bottom: 2rem;">
+                            This is to certify that
+                        </p>
+                        
+                        <h3 style="font-size: 2.2rem; color: #1f2937; font-weight: 700; margin: 1.5rem 0; text-decoration: underline; text-decoration-color: #60a5fa;">
+                            @Model.StudentName
+                        </h3>
+                        
+                        <p style="font-size: 1.2rem; color: #374151; margin-bottom: 1rem;">
+                            has successfully completed the course
+                        </p>
+                        
+                        <h4 style="font-size: 1.8rem; color: #2563eb; font-weight: 600; margin: 1.5rem 0;">
+                            "@Model.CourseName"
+                        </h4>
+                        
+                        <p style="font-size: 1.1rem; color: #6b7280; margin-top: 2rem;">
+                            Awarded on @Model.IssuedAtUtc.ToString("MMMM dd, yyyy")
+                        </p>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="row mt-5 pt-4" style="border-top: 2px solid #e2e8f0;">
+                        <div class="col-6 text-start">
+                            <div style="border-bottom: 2px solid #374151; width: 200px; margin-bottom: 0.5rem;"></div>
+                            <p style="font-size: 0.9rem; color: #6b7280; margin: 0;">
+                                <strong>SkillMatrix</strong><br />
+                                Digital Skills Authority
+                            </p>
+                        </div>
+                        <div class="col-6 text-end">
+                            <div style="border-bottom: 2px solid #374151; width: 200px; margin-left: auto; margin-bottom: 0.5rem;"></div>
+                            <p style="font-size: 0.9rem; color: #6b7280; margin: 0;">
+                                <strong>Certificate No:</strong><br />
+                                @Model.CertificateNumber
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="text-center certificate-actions">
+                <button onclick="printCertificate()" class="btn btn-primary btn-lg me-3">
+                    <i class="fas fa-print me-2"></i>Print Certificate
+                </button>
+                <a class="btn btn-outline-primary btn-lg me-3" asp-controller="Courses" asp-action="Details" asp-route-id="@Model.CourseId">
+                    <i class="fas fa-eye me-2"></i>View Course
+                </a>
+                <a class="btn btn-outline-secondary btn-lg me-3" asp-controller="Courses" asp-action="Details" asp-route-id="@Model.CourseId">
+                    <i class="fas fa-redo me-2"></i>Re-learn
+                </a>
+                <a class="btn btn-outline-dark btn-lg" asp-controller="MyLearning" asp-action="Index">
+                    <i class="fas fa-arrow-left me-2"></i>Back to My Learning
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <script>
+        function printCertificate() {
+            // Hide non-certificate elements
+            const elementsToHide = document.querySelectorAll('nav, .btn, footer, .breadcrumb');
+            elementsToHide.forEach(el => el.style.display = 'none');
+            
+            // Print
+            window.print();
+            
+            // Restore elements
+            setTimeout(() => {
+                elementsToHide.forEach(el => el.style.display = '');
+            }, 1000);
+        }
+
+        // Print-specific styles
+        const printStyles = `
+            @@media print {
+                body * { visibility: hidden; }
+                #certificate, #certificate * { visibility: visible; }
+                #certificate { 
+                    position: absolute; 
+                    left: 0; 
+                    top: 0; 
+                    width: 100% !important; 
+                    margin: 0 !important; 
+                    padding: 2rem !important;
+                }
+            }
+        `;
+        
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = printStyles;
+        document.head.appendChild(styleSheet);
+    </script>
+}

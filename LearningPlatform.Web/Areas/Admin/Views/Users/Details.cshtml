@@ -1,0 +1,177 @@
+@model LearningPlatform.Web.Areas.Admin.Controllers.UserDetailsViewModel
+@{
+    ViewData["Title"] = "User Details";
+}
+
+<section class="py-4">
+    <div class="row">
+        <div class="col-lg-4">
+            <div class="card glass p-4 mb-4">
+                <div class="text-center">
+                    @if (!string.IsNullOrWhiteSpace(Model.Profile?.ProfilePictureUrl))
+                    {
+                        <img src="@Model.Profile.ProfilePictureUrl" alt="Profile" class="rounded-circle mb-3" style="width: 80px; height: 80px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px; background: linear-gradient(135deg, #2563eb, #7c3aed); color: white; font-size: 1.5rem;">
+                            @(Model.Profile?.FullName?.Substring(0, 1)?.ToUpper() ?? Model.User.Email?.Substring(0, 1)?.ToUpper() ?? "U")
+                        </div>
+                    }
+                    
+                    <h4 class="mb-1">@(Model.Profile?.FullName ?? "No Name")</h4>
+                    <p class="text-muted mb-2">@Model.User.UserName</p>
+                    
+                    <!-- Roles -->
+                    <div class="mb-3">
+                        @if (Model.Roles.Any())
+                        {
+                            @foreach (var role in Model.Roles)
+                            {
+                                <span class="badge @(role == "Admin" ? "bg-danger" : role == "Teacher" ? "bg-warning" : "bg-secondary") me-1">@role</span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="badge bg-light text-dark">No Role</span>
+                        }
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-grid gap-2">
+                        <a class="btn btn-outline-primary" asp-action="ManageRoles" asp-route-id="@Model.User.Id">
+                            <i class="fas fa-user-tag me-2"></i>Manage Roles
+                        </a>
+                        @if (Model.User.Id != UserManager.GetUserId(User))
+                        {
+                            <a class="btn btn-outline-danger" asp-action="Delete" asp-route-id="@Model.User.Id">
+                                <i class="fas fa-trash me-2"></i>Delete User
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <!-- User Information -->
+            <div class="card glass mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">User Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <strong>Email:</strong><br />
+                            <span>@Model.User.Email</span>
+                            @if (Model.User.EmailConfirmed)
+                            {
+                                <i class="fas fa-check-circle text-success ms-1" title="Confirmed"></i>
+                            }
+                            else
+                            {
+                                <i class="fas fa-exclamation-circle text-warning ms-1" title="Not confirmed"></i>
+                            }
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Username:</strong><br />
+                            <span>@Model.User.UserName</span>
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(Model.Profile?.PhoneNumber))
+                        {
+                            <div class="col-md-6">
+                                <strong>Phone:</strong><br />
+                                <span>@Model.Profile.PhoneNumber</span>
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.Profile?.Bio))
+                        {
+                            <div class="col-12">
+                                <strong>Bio:</strong><br />
+                                <span>@Model.Profile.Bio</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses Created (for Teachers) -->
+            @if (Model.Courses.Any())
+            {
+                <div class="card glass mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Courses Created (@Model.Courses.Count)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            @foreach (var course in Model.Courses)
+                            {
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">@course.Title</h6>
+                                            <p class="card-text small text-muted">@course.Description</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <small class="text-muted">@course.CreatedAtUtc.ToString("MMM dd, yyyy")</small>
+                                                <a class="btn btn-outline-primary btn-sm" asp-area="" asp-controller="Courses" asp-action="Details" asp-route-id="@course.Id">View</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Course Enrollments (for Students) -->
+            @if (Model.Enrollments.Any())
+            {
+                <div class="card glass">
+                    <div class="card-header">
+                        <h5 class="mb-0">Course Enrollments (@Model.Enrollments.Count)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            @foreach (var enrollment in Model.Enrollments)
+                            {
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">@enrollment.Course?.Title</h6>
+                                            <div class="progress mb-2" style="height: 6px;">
+                                                @{
+                                                    var progress = enrollment.TotalModules > 0 ? (enrollment.CompletedModules * 100 / enrollment.TotalModules) : 0;
+                                                }
+                                                <div class="progress-bar @(enrollment.IsCompleted ? "bg-success" : "bg-primary")" style="width: @progress%"></div>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <small class="text-muted">
+                                                    @progress% • @enrollment.CompletedModules/@enrollment.TotalModules modules
+                                                </small>
+                                                @if (enrollment.IsCompleted)
+                                                {
+                                                    <span class="badge bg-success">Completed</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-primary">In Progress</span>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a class="btn btn-outline-secondary" asp-action="Index">
+            <i class="fas fa-arrow-left me-2"></i>Back to Users
+        </a>
+    </div>
+</section>
